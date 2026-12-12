@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vegan &amp; Boujee — Hero Zoom-Out Reveal</title>
+<meta name="claude:search" content="Live preview of a cinematic hero zoom-out reveal for a luxury cream editorial website. An image starts extremely zoomed in, slowly pulls back, then an oversized Didot-style brand name fades in. Upload your own photo and tune scale, focal point and timing. Similar to fashion and beauty landing page intros.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Jost:wght@400&display=swap">
+<style>
+:root{--cream:#f3ece1;--ink:#1c1713;--panel:#fffaf2;--line:#d9cfbf;--origin-x:50%;--origin-y:50%;--scale:2.4;--dur:3.6s;--delay:.5s;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--panel:#241f1a;--line:#4a4036}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--cream);color:var(--ink);font-family:Jost,system-ui,sans-serif}
+html,body{height:auto}
+.track{height:340vh;position:relative}
+.hero{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--cream)}
+nav{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,48px);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+nav .links{display:flex;gap:26px;align-items:center}
+nav .book{border:1px solid var(--ink);border-radius:99px;padding:8px 18px}
+.media{position:absolute;inset:0}
+.media img{width:100%;height:100%;object-fit:cover;display:none;transform-origin:var(--origin-x) var(--origin-y);transform:scale(var(--scale));will-change:transform}
+.media img.on{display:block}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;opacity:.55;font-size:14px;letter-spacing:.08em}
+.word{position:absolute;left:50%;bottom:7vh;translate:-50% 0;z-index:2;margin:0;text-align:center;line-height:.9;font-family:"Bodoni Moda","Didot","Bodoni 72",serif;font-weight:500;font-size:clamp(3rem,11vw,10rem);white-space:nowrap}
+.word span{display:block;opacity:0;transform:translateY(24px)}
+.word .b{font-size:.7em;font-style:italic}
+.word span{will-change:opacity,transform}
+.hint{position:absolute;left:50%;bottom:92px;translate:-50% 0;z-index:2;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
+.panel{position:fixed;z-index:5;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:760px;margin:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .panel{color:#f3ece1}}
+.panel label{display:flex;align-items:center;gap:6px}
+.panel input[type=range]{width:90px}
+.panel button,.panel .file{font:inherit;border:1px solid var(--line);background:transparent;color:inherit;border-radius:8px;padding:6px 12px;cursor:pointer}
+.panel input[type=file]{display:none}
+@media (max-width:768px){:root{--scale:2.8;--origin-y:50%}.word{bottom:16vh;font-size:clamp(2.6rem,15vw,5rem)}nav .links a:not(.book){display:none}}
+</style>
+</head>
+<body>
+<div class="track" id="track"><section class="hero" id="hero">
+  <nav><span>Vegan &amp; Boujee</span><div class="links"><a>Philosophy</a><a>Services</a><a class="book">Book</a></div></nav>
+  <div class="media"><img id="img" alt=""></div>
+  <div class="empty" id="empty">Demo illustration loaded. Upload the client’s photo below to replace it.</div>
+  <h1 class="word" aria-label="Vegan &amp; Boujee"><span class="a">VEGAN</span><span class="b">&amp; BOUJEE</span></h1>
+  <div class="hint" id="hint">Scroll</div>
+</section></div>
+<div class="panel">
+  <label class="file" style="cursor:pointer"><input type="file" id="file" accept="image/*">Choose image</label>
+  <label>Zoom <input type="range" id="sc" min="1.5" max="4" step=".1" value="2.4"></label>
+  <label>Focus X <input type="range" id="ox" min="0" max="100" value="50"></label>
+  <label>Focus Y <input type="range" id="oy" min="0" max="100" value="50"></label>
+  <label>Scroll <input type="range" id="du" min="200" max="600" step="20" value="340"></label>
+  <button id="re">Back to top</button>
+</div>
+<script>
+(function(){
+var root=document.documentElement,track=document.getElementById('track'),img=document.getElementById('img'),
+words=document.querySelectorAll('.word span'),hint=document.getElementById('hint'),
+reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,target=0,cur=reduce?1:0,running=false;
+function clamp(v){return v<0?0:v>1?1:v}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function read(){var max=track.offsetHeight-innerHeight;target=reduce?1:clamp(max>0?scrollY/max:0);kick()}
+function kick(){if(!running){running=true;requestAnimationFrame(tick)}}
+function tick(){
+  cur+=(target-cur)*(reduce?1:.1);
+  if(Math.abs(target-cur)<.0005)cur=target;
+  render(cur);
+  if(cur!==target)requestAnimationFrame(tick);else running=false;
+}
+function render(p){
+  var S=parseFloat(getComputedStyle(root).getPropertyValue('--scale'))||2.4;
+  var z=ease(clamp(p/.7));                       /* zoom-out occupies first 70% of scroll */
+  img.style.transform='scale('+Math.pow(S,1-z).toFixed(4)+')';   /* log-space: feels like a real dolly pull-back */
+  var w1=ease(clamp((p-.55)/.25)),w2=ease(clamp((p-.67)/.25));    /* wordmark arrives after zoom has started */
+  words[0].style.opacity=w1;words[0].style.transform='translateY('+((1-w1)*24).toFixed(1)+'px)';
+  words[1].style.opacity=w2;words[1].style.transform='translateY('+((1-w2)*24).toFixed(1)+'px)';
+  hint.style.opacity=(.6*(1-clamp(p/.06))).toFixed(2);
+}
+function set(id,v,u,fn){document.getElementById(id).oninput=function(){if(fn)fn(this.value);else root.style.setProperty(v,this.value+(u||''));render(cur)}}
+set('sc','--scale');set('ox','--origin-x','%');set('oy','--origin-y','%');
+set('du',null,null,function(v){track.style.height=v+'vh';read()});
+document.getElementById('re').onclick=function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
+document.getElementById('file').onchange=function(e){
+  var f=e.target.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){img.src=r.result;img.classList.add('on');document.getElementById('empty').style.display='none';render(cur)};
+  r.readAsDataURL(f)};
+var L='';for(var i=0;i<14;i++){var a=i*360/14,g=['#7a9a52','#98b36a','#5f8244'][i%3];L+='<ellipse cx="800" cy="430" rx="230" ry="46" fill="'+g+'" transform="rotate('+a+' 800 540) translate(250 0)" opacity=".92"/>'}
+var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000"><defs><radialGradient id="b" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#f7f1e6"/><stop offset="1" stop-color="#e9dfce"/></radialGradient><filter id="s"><feGaussianBlur stdDeviation="22"/></filter></defs><rect width="1600" height="1000" fill="url(#b)"/><ellipse cx="820" cy="700" rx="340" ry="62" fill="#5a4631" opacity=".28" filter="url(#s)"/>'+L+'<ellipse cx="800" cy="580" rx="300" ry="112" fill="#efe6d6" stroke="#d6c9b4" stroke-width="4"/><ellipse cx="800" cy="556" rx="268" ry="84" fill="#c8d8a4"/><ellipse cx="720" cy="548" rx="72" ry="34" fill="#b4cc78"/><circle cx="720" cy="548" r="13" fill="#7c5a34"/><circle cx="860" cy="540" r="30" fill="#d9553a"/><circle cx="920" cy="566" r="22" fill="#e2704f"/><circle cx="790" cy="580" r="16" fill="#e5c27a"/><circle cx="820" cy="596" r="14" fill="#e5c27a"/><circle cx="760" cy="590" r="14" fill="#d9b062"/><circle cx="880" cy="590" r="15" fill="#e5c27a"/></svg>';
+img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);img.classList.add('on');document.getElementById('empty').style.display='none';
+addEventListener('scroll',read,{passive:true});addEventListener('resize',read);read();render(cur);
+})();
+</script>
+</body>
+</html>
