@@ -14,7 +14,7 @@ export const Booking = (): React.JSX.Element => {
         <ParallaxLayer speed={0.16}>
           <MediaVideo
             src={ASSETS.booking}
-            ariaLabel="Vegan and Boujee studio atmosphere"
+            ariaLabel="Salon service in progress at Vegan and Boujee"
           />
         </ParallaxLayer>
         <div className="booking-bg-overlay" />

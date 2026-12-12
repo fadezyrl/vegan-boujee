@@ -19,6 +19,15 @@ const assetImagePath = (filename: string): string =>
 const clientImagePath = (filename: string): string =>
   encodeURI(`/assets/clients-data/${filename}`);
 
+const clientVideoPath = (filename: string): string =>
+  encodeURI(`/assets/clients-data/${filename}`);
+
+export const CLIENT_VIDEOS = {
+  bookingCta: clientVideoPath(
+    "WhatsApp Video 2026-12-12 at 5.46.21 PM.mp4",
+  ),
+} as const;
+
 export const IMAGES = {
   hairServices: imagePath("HAIR+SERVICES.webp"),
   team: imagePath("Team.webp"),
@@ -59,7 +68,9 @@ export const IMAGES = {
   ],
 } as const;
 
-export type VideoSrc = (typeof VIDEOS)[number];
+export type VideoSrc =
+  | (typeof VIDEOS)[number]
+  | (typeof CLIENT_VIDEOS)[keyof typeof CLIENT_VIDEOS];
 export type ImageSrc =
   | typeof IMAGES.hairServices
   | typeof IMAGES.team
@@ -120,10 +131,11 @@ export const ASSETS = {
   ],
   clientWork: IMAGES.clientWork,
   hairServices: IMAGES.hairServices,
-  booking: VIDEOS[2],
+  booking: CLIENT_VIDEOS.bookingCta,
   videos: {
     hero: VIDEOS[0],
     founder: VIDEOS[1],
+    booking: CLIENT_VIDEOS.bookingCta,
     transformations: [VIDEOS[2], VIDEOS[3], VIDEOS[4], VIDEOS[5], VIDEOS[6]] as const,
   },
 } as const;
