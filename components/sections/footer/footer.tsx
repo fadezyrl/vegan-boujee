@@ -33,8 +33,7 @@ const homeLinks: FooterLink[] = [
 
 const aboutLinks: FooterLink[] = [
   { href: "/about#ab-beginning-label", label: "The Beginning" },
-  { href: "/about#ab-chair-label", label: "The Experience" },
-  { href: "/about#ab-stories-label", label: "Transformations" },
+  { href: "/about#ab-offerings-label", label: "What We Offer" },
   { href: CONTACT_PATH, label: "Reserve" },
 ];
 
@@ -55,10 +54,9 @@ const contactLinks: FooterLink[] = [
 ];
 
 const galleryLinks: FooterLink[] = [
-  { href: "/gallery#gl-featured-label", label: "Curated" },
-  { href: "/gallery#gl-stories-label", label: "Stories" },
-  { href: "/gallery#gl-aesthetic-label", label: "Aesthetic" },
-  { href: "/gallery#gl-reimagined-label", label: "Reimagined" },
+  { href: "/gallery", label: "Work Grid" },
+  { href: "https://www.instagram.com/veganandboujee/", label: "Instagram", external: true },
+  { href: "/services", label: "Services" },
   { href: CONTACT_PATH, label: "Reserve" },
 ];
 
@@ -91,9 +89,9 @@ const linkSets = {
 const exploreLabels = {
   home: "Explore",
   about: "In this story",
-  services: "Experiences",
+  services: "Menu",
   contact: "Continue",
-  gallery: "In the journal",
+  gallery: "Explore",
   train: "Programs",
   sanctuary: "Inside Sanctuary",
 } as const;
@@ -211,7 +209,7 @@ export const Footer = ({
 
         <div className="site-footer__bottom">
           <p className="site-footer__copy">
-            © {new Date().getFullYear()} {SALON.name}. All rights reserved.
+            © 2026 {SALON.name}. All rights reserved.
           </p>
           <p className="site-footer__mark" aria-hidden>
             VB

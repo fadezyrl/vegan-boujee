@@ -1,11 +1,9 @@
 import Link from "next/link";
 import { Nav } from "@/components/sections/nav/nav";
 import { Footer } from "@/components/sections/footer/footer";
-import { GalleryHero, GalleryClosing } from "@/components/sections/gallery/gallery-hero";
-import { GalleryFeatured } from "@/components/sections/gallery/gallery-featured";
-import { GalleryStories } from "@/components/sections/gallery/gallery-stories";
-import { GalleryReimagined } from "@/components/sections/gallery/gallery-reimagined";
-import { GalleryAesthetic } from "@/components/sections/gallery/gallery-aesthetic";
+import { GalleryHeader } from "@/components/sections/gallery/gallery-header";
+import { GalleryGrid } from "@/components/sections/gallery/gallery-grid";
+import { GalleryCta } from "@/components/sections/gallery/gallery-cta";
 import "./gallery.css";
 
 export default function GalleryPage(): React.JSX.Element {
@@ -13,12 +11,9 @@ export default function GalleryPage(): React.JSX.Element {
     <div className="gallery-page">
       <Nav />
       <main>
-        <GalleryHero />
-        <GalleryFeatured />
-        <GalleryStories />
-        <GalleryReimagined />
-        <GalleryAesthetic />
-        <GalleryClosing />
+        <GalleryHeader />
+        <GalleryGrid />
+        <GalleryCta />
       </main>
       <Footer variant="gallery" />
       <Link href="/" className="gl-back-home">

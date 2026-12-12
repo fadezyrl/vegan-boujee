@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { Nav } from "@/components/sections/nav/nav";
 import { Footer } from "@/components/sections/footer/footer";
-import { ServicesHero } from "@/components/sections/services/services-hero";
-import { ServicesOverview } from "@/components/sections/services/services-overview";
-import { ServicesSpotlight } from "@/components/sections/services/services-spotlight";
-import { ServicesGuide, ServicesClosing } from "@/components/sections/services/services-guide";
+import { ServicesHeader } from "@/components/sections/services/services-header";
+import { ServicesMenu } from "@/components/sections/services/services-menu";
+import { ServicesCta } from "@/components/sections/services/services-cta";
 import "./services.css";
 
 export default function ServicesPage(): React.JSX.Element {
@@ -12,11 +11,9 @@ export default function ServicesPage(): React.JSX.Element {
     <div className="services-page">
       <Nav />
       <main>
-        <ServicesHero />
-        <ServicesOverview />
-        <ServicesSpotlight />
-        <ServicesGuide />
-        <ServicesClosing />
+        <ServicesHeader />
+        <ServicesMenu />
+        <ServicesCta />
       </main>
       <Footer variant="services" />
       <Link href="/" className="sv-back-home">

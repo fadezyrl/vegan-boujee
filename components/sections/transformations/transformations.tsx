@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { transformStories } from "@/data/site-content";
 import { MediaVisual } from "@/components/ui/media-visual";
@@ -109,9 +110,9 @@ export const Transformations = (): React.JSX.Element => {
             />
           ))}
         </div>
-        <a href="#moments" className="btn-ghost">
-          Read Their Words →
-        </a>
+        <Link href="/gallery" className="btn-ghost">
+          View Gallery →
+        </Link>
       </div>
     </section>
   );

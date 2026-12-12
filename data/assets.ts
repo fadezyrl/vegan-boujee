@@ -16,6 +16,9 @@ const imagePath = (filename: string): string =>
 const assetImagePath = (filename: string): string =>
   encodeURI(`/assets/images/${filename}`);
 
+const clientImagePath = (filename: string): string =>
+  encodeURI(`/assets/clients-data/${filename}`);
+
 export const IMAGES = {
   hairServices: imagePath("HAIR+SERVICES.webp"),
   team: imagePath("Team.webp"),
@@ -43,6 +46,17 @@ export const IMAGES = {
     imagePath("image-asset (7).webp"),
     imagePath("image-asset (8).webp"),
   ],
+  clientWork: [
+    clientImagePath("WhatsApp Image 2026-12-12 at 5.46.19 PM.jpeg"),
+    clientImagePath("WhatsApp Image 2026-12-12 at 5.46.19 PM (1).jpeg"),
+    clientImagePath("WhatsApp Image 2026-12-12 at 5.46.20 PM.jpeg"),
+    clientImagePath("WhatsApp Image 2026-12-12 at 5.46.20 PM (1).jpeg"),
+    clientImagePath("WhatsApp Image 2026-12-12 at 5.46.22 PM.jpeg"),
+    clientImagePath("WhatsApp Image 2026-12-12 at 5.46.22 PM (1).jpeg"),
+    clientImagePath("WhatsApp Image 2026-12-12 at 5.46.23 PM.jpeg"),
+    clientImagePath("WhatsApp Image 2026-12-12 at 5.46.23 PM (1).jpeg"),
+    clientImagePath("WhatsApp Image 2026-12-12 at 5.46.24 PM.jpeg"),
+  ],
 } as const;
 
 export type VideoSrc = (typeof VIDEOS)[number];
@@ -60,7 +74,8 @@ export type ImageSrc =
   | typeof IMAGES.spaceSoundBathMirror
   | typeof IMAGES.beautyLashesBrows
   | typeof IMAGES.trainingLashBrowBeforeAfter
-  | (typeof IMAGES.work)[number];
+  | (typeof IMAGES.work)[number]
+  | (typeof IMAGES.clientWork)[number];
 
 export type MediaSrc = VideoSrc | ImageSrc;
 
@@ -103,6 +118,7 @@ export const ASSETS = {
     IMAGES.work[7],
     IMAGES.work[8],
   ],
+  clientWork: IMAGES.clientWork,
   hairServices: IMAGES.hairServices,
   booking: VIDEOS[2],
   videos: {

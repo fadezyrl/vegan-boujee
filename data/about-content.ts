@@ -1,13 +1,11 @@
 import { ASSETS, type MediaSrc } from "@/data/assets";
+import { CONTACT_PATH } from "@/data/nav-links";
+import { SALON } from "@/data/salon";
 
-export type ChairFeeling = {
-  word: string;
-  line: string;
-};
-
-export type AboutStory = {
-  quote: string;
-  shift: string;
+export type AboutOffering = {
+  title: string;
+  fact: string;
+  href: string;
   src: MediaSrc;
   ariaLabel: string;
 };
@@ -47,62 +45,45 @@ export const ABOUT = {
     visualAria:
       "Grief and Gratitude Gathering in the Vegan and Boujee Sanctuary",
   },
-  chair: {
-    label: "What Happens In My Chair",
+  offerings: {
+    label: "What We Offer",
     intro:
-      "This isn't about services or techniques. It's about what you carry when you leave.",
-    feelings: [
-      {
-        word: "Seen",
-        line: "Not just your hair — you. Your energy, your story, the version of yourself you're becoming.",
-      },
-      {
-        word: "Heard",
-        line: "We talk. Really talk. Your appointment is a conversation, not a checklist.",
-      },
-      {
-        word: "Confident",
-        line: "The kind that doesn't need permission. The kind that stays after you leave.",
-      },
-      {
-        word: "Empowered",
-        line: "Because looking incredible and living your values aren't opposites.",
-      },
-      {
-        word: "Comfortable",
-        line: "Warm chair, warm energy. No performance. Just you.",
-      },
-    ] as ChairFeeling[],
-    visual: ASSETS.gallery[2],
-  },
-  stories: {
-    label: "Real Women, Real Transformations",
+      "Four real pillars of the business. See the work in Gallery, or reserve a chair.",
     items: [
       {
-        quote: "I came in for my hair and left feeling like myself again.",
-        shift: "Identity reclaimed.",
-        src: ASSETS.gallery[0],
-        ariaLabel: "Client transformation moment",
+        title: "Hair",
+        fact: "Cuts, dimensional color, grey coverage, extensions, and repair — customized in consultation.",
+        href: "/services#hair",
+        src: ASSETS.hairServices,
+        ariaLabel: "Hair services at Vegan and Boujee",
       },
       {
-        quote: "This wasn't just an appointment. It felt like a reset.",
-        shift: "A full exhale.",
-        src: ASSETS.gallery[3],
-        ariaLabel: "Client transformation moment",
+        title: "Lashes & Brows",
+        fact: "Lash lifts, brow lamination, shaping, and tint — refined enhancements that last about six weeks.",
+        href: "/services#brows-lashes",
+        src: ASSETS.beautyLashesBrows,
+        ariaLabel: "Lash and brow services at Vegan and Boujee",
       },
       {
-        quote:
-          "For the first time in a long time, I looked in the mirror and loved what I saw.",
-        shift: "Self-recognition.",
-        src: ASSETS.gallery[5],
-        ariaLabel: "Client transformation moment",
+        title: "VB Sanctuary",
+        fact: "A healing space inside the salon for sound baths, Pilates, and Grief & Gratitude gatherings.",
+        href: "/sanctuary",
+        src: ASSETS.spaceSoundBath,
+        ariaLabel: "VB Sanctuary sound bath space",
       },
-    ] as AboutStory[],
-  },
-  closing: {
-    headline: "Your Transformation Starts",
-    headlineEm: "Long Before The Mirror.",
-    support: "The chair is waiting.",
-    bookingUrl: "https://www.veganandboujee.com/hair-lash-lift-services",
+      {
+        title: "Train With Chantel",
+        fact: "Hands-on and online certifications in permanent jewelry, lash lift, and brow lamination.",
+        href: "/train",
+        src: ASSETS.trainingLashBrowBeforeAfter,
+        ariaLabel: "Training results from Vegan and Boujee education",
+      },
+    ] as AboutOffering[],
+    galleryCta: "See the gallery",
+    galleryHref: "/gallery",
+    instagramCta: "Follow on Instagram",
+    instagramHref: SALON.instagramUrl,
+    reserveCta: "Reserve",
+    reserveHref: CONTACT_PATH,
   },
 } as const;
